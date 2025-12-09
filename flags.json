@@ -1,0 +1,482 @@
+{
+    "Flags": [
+        "annotation2metadata",
+        "called-value-propagation",
+        "cg-profile",
+        "constmerge",
+        "deadargelim",
+        "elim-avail-extern",
+        "forceattrs",
+        "globaldce",
+        "globalopt",
+        "inferattrs",
+        "ipsccp",
+        "openmp-opt",
+        "rel-lookup-table-converter",
+        "rpo-function-attrs",
+        "verify",
+        {
+            "cgscc()": [
+                {
+                    "inline<only-mandatory>": []
+                },
+                "inline",
+                "function-attrs",
+                "argpromotion",
+                "openmp-opt-cgscc",
+                {
+                    "function()": [
+                        "sroa",
+                        {
+                            "early-cse<>": [
+                                "memssa"
+                            ]
+                        },
+                        "speculative-execution",
+                        "jump-threading",
+                        "correlated-propagation",
+                        {
+                            "simplifycfg<>": [
+                                "bonus-inst-threshold=1",
+                                "no-forward-switch-cond",
+                                "switch-range-to-icmp",
+                                "no-switch-to-lookup",
+                                "keep-loops",
+                                "no-hoist-common-insts",
+                                "no-sink-common-insts"
+                            ]
+                        },
+                        "instcombine",
+                        "aggressive-instcombine",
+                        "libcalls-shrinkwrap",
+                        "tailcallelim",
+                        {
+                            "simplifycfg<>": [
+                                "bonus-inst-threshold=1",
+                                "no-forward-switch-cond",
+                                "switch-range-to-icmp",
+                                "no-switch-to-lookup",
+                                "keep-loops",
+                                "no-hoist-common-insts",
+                                "no-sink-common-insts"
+                            ]
+                        },
+                        "reassociate",
+                        {
+                            "require<>": [
+                                "opt-remark-emit"
+                            ]
+                        },
+                        {
+                            "loop-mssa()": [
+                                "loop-instsimplify",
+                                "loop-simplifycfg",
+                                "licm",
+                                "loop-rotate",
+                                "licm",
+                                {
+                                    "simple-loop-unswitch<>": [
+                                        "nontrivial",
+                                        "trivial"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "simplifycfg<>": [
+                                "bonus-inst-threshold=1",
+                                "no-forward-switch-cond",
+                                "switch-range-to-icmp",
+                                "no-switch-to-lookup",
+                                "keep-loops",
+                                "no-hoist-common-insts",
+                                "no-sink-common-insts"
+                            ]
+                        },
+                        "instcombine",
+                        {
+                            "loop()": [
+                                "loop-idiom",
+                                "indvars",
+                                "loop-deletion",
+                                "loop-unroll-full"
+                            ]
+                        },
+                        "sroa",
+                        {
+                            "mldst-motion<>": [
+                                "no-split-footer-bb"
+                            ]
+                        },
+                        {
+                            "gvn<>": []
+                        },
+                        "sccp",
+                        "bdce",
+                        "instcombine",
+                        "jump-threading",
+                        "correlated-propagation",
+                        "adce",
+                        "memcpyopt",
+                        "dse",
+                        {
+                            "loop-mssa()": [
+                                "licm"
+                            ]
+                        },
+                        "coro-elide",
+                        {
+                            "simplifycfg<>": [
+                                "bonus-inst-threshold=1",
+                                "no-forward-switch-cond",
+                                "switch-range-to-icmp",
+                                "no-switch-to-lookup",
+                                "keep-loops",
+                                "hoist-common-insts",
+                                "sink-common-insts"
+                            ]
+                        },
+                        "instcombine"
+                    ]
+                },
+                "coro-split",
+                {
+                    "inline<only-mandatory>": []
+                },
+                "inline",
+                "function-attrs",
+                "openmp-opt-cgscc",
+                {
+                    "function()": [
+                        "sroa",
+                        {
+                            "early-cse<>": [
+                                "memssa"
+                            ]
+                        },
+                        "speculative-execution",
+                        "jump-threading",
+                        "correlated-propagation",
+                        {
+                            "simplifycfg<>": [
+                                "bonus-inst-threshold=1",
+                                "no-forward-switch-cond",
+                                "switch-range-to-icmp",
+                                "no-switch-to-lookup",
+                                "keep-loops",
+                                "no-hoist-common-insts",
+                                "no-sink-common-insts"
+                            ]
+                        },
+                        "instcombine",
+                        "libcalls-shrinkwrap",
+                        "tailcallelim",
+                        {
+                            "simplifycfg<>": [
+                                "bonus-inst-threshold=1",
+                                "no-forward-switch-cond",
+                                "switch-range-to-icmp",
+                                "no-switch-to-lookup",
+                                "keep-loops",
+                                "no-hoist-common-insts",
+                                "no-sink-common-insts"
+                            ]
+                        },
+                        "reassociate",
+                        {
+                            "require<>": [
+                                "opt-remark-emit"
+                            ]
+                        },
+                        {
+                            "loop-mssa()": [
+                                "loop-instsimplify",
+                                "loop-simplifycfg",
+                                "licm",
+                                "loop-rotate",
+                                "licm",
+                                {
+                                    "simple-loop-unswitch<>": [
+                                        "no-nontrivial",
+                                        "trivial"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "simplifycfg<>": [
+                                "bonus-inst-threshold=1",
+                                "no-forward-switch-cond",
+                                "switch-range-to-icmp",
+                                "no-switch-to-lookup",
+                                "keep-loops",
+                                "no-hoist-common-insts",
+                                "no-sink-common-insts"
+                            ]
+                        },
+                        "instcombine",
+                        {
+                            "loop()": [
+                                "loop-idiom",
+                                "indvars",
+                                "loop-deletion",
+                                "loop-unroll-full"
+                            ]
+                        },
+                        "sroa",
+                        {
+                            "mldst-motion<>": [
+                                "no-split-footer-bb"
+                            ]
+                        },
+                        {
+                            "gvn<>": []
+                        },
+                        "sccp",
+                        "bdce",
+                        "instcombine",
+                        "jump-threading",
+                        "correlated-propagation",
+                        "adce",
+                        "memcpyopt",
+                        "dse",
+                        {
+                            "loop-mssa()": [
+                                "licm"
+                            ]
+                        },
+                        "coro-elide",
+                        {
+                            "simplifycfg<>": [
+                                "bonus-inst-threshold=1",
+                                "no-forward-switch-cond",
+                                "switch-range-to-icmp",
+                                "no-switch-to-lookup",
+                                "keep-loops",
+                                "hoist-common-insts",
+                                "sink-common-insts"
+                            ]
+                        },
+                        "instcombine"
+                    ]
+                },
+                "coro-split",
+                {
+                    "inline<only-mandatory>": []
+                },
+                "inline",
+                "function-attrs",
+                {
+                    "function()": [
+                        "sroa",
+                        {
+                            "early-cse<>": [
+                                "memssa"
+                            ]
+                        },
+                        {
+                            "simplifycfg<>": [
+                                "bonus-inst-threshold=1",
+                                "no-forward-switch-cond",
+                                "switch-range-to-icmp",
+                                "no-switch-to-lookup",
+                                "keep-loops",
+                                "no-hoist-common-insts",
+                                "no-sink-common-insts"
+                            ]
+                        },
+                        "instcombine",
+                        "libcalls-shrinkwrap",
+                        {
+                            "simplifycfg<>": [
+                                "bonus-inst-threshold=1",
+                                "no-forward-switch-cond",
+                                "switch-range-to-icmp",
+                                "no-switch-to-lookup",
+                                "keep-loops",
+                                "no-hoist-common-insts",
+                                "no-sink-common-insts"
+                            ]
+                        },
+                        "reassociate",
+                        {
+                            "require<>": [
+                                "opt-remark-emit"
+                            ]
+                        },
+                        {
+                            "loop-mssa()": [
+                                "loop-instsimplify",
+                                "loop-simplifycfg",
+                                "licm",
+                                "loop-rotate",
+                                "licm",
+                                {
+                                    "simple-loop-unswitch<>": [
+                                        "no-nontrivial",
+                                        "trivial"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "simplifycfg<>": [
+                                "bonus-inst-threshold=1",
+                                "no-forward-switch-cond",
+                                "switch-range-to-icmp",
+                                "no-switch-to-lookup",
+                                "keep-loops",
+                                "no-hoist-common-insts",
+                                "no-sink-common-insts"
+                            ]
+                        },
+                        "instcombine",
+                        {
+                            "loop()": [
+                                "loop-idiom",
+                                "indvars",
+                                "loop-deletion",
+                                "loop-unroll-full"
+                            ]
+                        },
+                        "sroa",
+                        "memcpyopt",
+                        "sccp",
+                        "bdce",
+                        "instcombine",
+                        "coro-elide",
+                        "adce",
+                        {
+                            "simplifycfg<>": [
+                                "bonus-inst-threshold=1",
+                                "no-forward-switch-cond",
+                                "switch-range-to-icmp",
+                                "no-switch-to-lookup",
+                                "keep-loops",
+                                "no-hoist-common-insts",
+                                "no-sink-common-insts"
+                            ]
+                        },
+                        "instcombine"
+                    ]
+                },
+                "coro-split",
+                "wholeprogramdevirt"
+            ]
+        },
+        {
+            "function()": [
+                "alignment-from-assumptions",
+                "annotation-remarks",
+                "callsite-splitting",
+                "coro-cleanup",
+                "coro-early",
+                "div-rem-pairs",
+                "float2int",
+                "inject-tli-mappings",
+                "instcombine",
+                "instsimplify",
+                "loop-distribute",
+                "loop-load-elim",
+                "loop-sink",
+                "lower-constant-intrinsics",
+                "lower-expect",
+                "mem2reg",
+                "slp-vectorizer",
+                "sroa",
+                "transform-warning",
+                "vector-combine",
+                {
+                    "early-cse<>": []
+                },
+                {
+                    "invalidate<>": [
+                        "all"
+                    ]
+                },
+                {
+                    "loop()": [
+                        "loop-rotate",
+                        "loop-deletion"
+                    ]
+                },
+                {
+                    "loop-mssa()": [
+                        "licm"
+                    ]
+                },
+                {
+                    "loop-unroll<>": [
+                        "O1"
+                    ]
+                },
+                {
+                    "loop-unroll<>": [
+                        "O2"
+                    ]
+                },
+                {
+                    "loop-unroll<>": [
+                        "O3"
+                    ]
+                },
+                {
+                    "loop-vectorize<>": [
+                        "no-interleave-forced-only",
+                        "no-vectorize-forced-only"
+                    ]
+                },
+                {
+                    "loop-vectorize<>": [
+                        "no-interleave-forced-only",
+                        "vectorize-forced-only"
+                    ]
+                },
+                {
+                    "require<>": [
+                        "opt-remark-emit"
+                    ]
+                },
+                {
+                    "simplifycfg<>": [
+                        "bonus-inst-threshold=1",
+                        "forward-switch-cond",
+                        "switch-range-to-icmp",
+                        "switch-to-lookup",
+                        "no-keep-loops",
+                        "hoist-common-insts",
+                        "sink-common-insts"
+                    ]
+                },
+                {
+                    "simplifycfg<>": [
+                        "bonus-inst-threshold=1",
+                        "no-forward-switch-cond",
+                        "no-switch-range-to-icmp",
+                        "no-switch-to-lookup",
+                        "keep-loops",
+                        "no-hoist-common-insts",
+                        "no-sink-common-insts"
+                    ]
+                },
+                {
+                    "simplifycfg<>": [
+                        "bonus-inst-threshold=1",
+                        "no-forward-switch-cond",
+                        "switch-range-to-icmp",
+                        "no-switch-to-lookup",
+                        "keep-loops",
+                        "no-hoist-common-insts",
+                        "no-sink-common-insts"
+                    ]
+                }
+            ]
+        },
+        {
+            "require<>": [
+                "globals-aa",
+                "profile-summary"
+            ]
+        }
+    ]
+}
