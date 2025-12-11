@@ -32,7 +32,8 @@ void genBC(std::string file_name) {
 
 int main() {
     std::vector<std::tuple<std::vector<Item>, double>> list_results;
-    std::string file_name = "t57";
+    // std::string file_name = "t57";
+    std::string file_name = "0002";
     int exec_times = 1;
     
     try {

@@ -19,6 +19,8 @@ namespace fs = std::filesystem;
 
 std::vector<Item> FLAGS;
 
+std::mt19937 eRng(std::random_device{}());
+
 std::vector<std::vector<Item>> initiation_population(int n = 10);
 double fitness(const std::vector<Item>& individual, const std::string& file);
 std::vector<std::tuple<std::vector<Item>, double>> fit_population(const std::vector<std::vector<Item>>& population, const std::string& file);
@@ -28,6 +30,8 @@ std::tuple<std::vector<Item>, std::vector<Item>> crossover(std::tuple<std::vecto
 std::tuple<std::vector<Item>, std::vector<Item>> mutation(std::tuple<std::vector<Item>, std::vector<Item>>& chil, float rate = 0.05);
 std::tuple<std::vector<Item>, std::vector<Item>> random_descent(std::tuple<std::vector<Item>, std::vector<Item>>& chil, const std::string& file);
 std::vector<std::tuple<std::vector<Item>, double>> survivors(std::vector<std::tuple<std::vector<Item>, double>>& fit_pop, std::vector<std::tuple<std::vector<Item>, double>>& chil_pop);
+std::vector<Item> randomImprovement(std::vector<Item> children, std::string file, int max_iteration = 25, double run_rate = 0.05);
+std::vector<std::vector<Item>> grasp_initiation_population(const std::string& file, int n = 10);
 
 void clearUtilFolder() {
     try {
@@ -176,7 +180,67 @@ double fitness(const std::vector<Item>& individual, const std::string& file) {
     
     return time_value;
 }
+// /*
+std::vector<Item> generateGraspFlags(const std::string& file, int size_list = 20) {
+    std::uniform_int_distribution<> sizeDist(3, 50);
+    int count = sizeDist(eRng);
 
+    std::vector<Item> best;
+
+    for(int i = 0; i < count; i++) {
+        std::vector<std::tuple<std::vector<Item>, double>> list_local;
+        list_local.resize(size_list);  // agora os índices existem
+
+        // Inicializa com best
+        for (int j = 0; j < size_list; j++) {
+            std::get<0>(list_local[j]) = best;
+        }
+
+        // Preenche e calcula fitness
+        for(int j = 0; j < size_list; j++) {
+            std::get<0>(list_local[j]).push_back(random_item(FLAGS));
+            std::get<1>(list_local[j]) = fitness(std::get<0>(list_local[j]), file);
+        }
+
+        // select() permanece intocado
+        auto new_best = select(list_local);
+
+        // GRASP usa apenas o primeiro pai
+        best = std::get<0>(new_best);
+    }
+
+    return best;
+}
+
+std::vector<std::vector<Item>> grasp_initiation_population(const std::string& file, int n) {
+    std::vector<std::vector<Item>> population;
+    population.reserve(n);
+
+    int attempts = 0;
+    while (population.size() < (size_t)n && attempts < n * 10) {
+        std::vector<Item> candidate = generateGraspFlags(file);
+
+        if (validate_flags(candidate)) {
+            population.push_back(candidate);
+        }
+        attempts++;
+    }
+
+    if (population.empty()) {
+        std::vector<Item> minimal_flags;
+        for (const auto& flag : FLAGS) {
+            if (flag.name.find("mem2reg") != std::string::npos ||
+                flag.name.find("simplifycfg") != std::string::npos) {
+                minimal_flags.push_back(flag);
+                if (minimal_flags.size() >= 3) break;
+            }
+        }
+        population.push_back(minimal_flags);
+    }
+
+    return population;
+}
+// */
 std::vector<std::vector<Item>> initiation_population(int n) {
     std::vector<std::vector<Item>> population;
     population.reserve(n);
@@ -507,6 +571,60 @@ std::vector<std::tuple<std::vector<Item>, double>> survivors(
     return new_population;
 }
 
+std::vector<Item> 
+randomImprovement(std::vector<Item> children, std::string file, int max_iteration, double run_rate) {
+    std::uniform_real_distribution<double> unif(0.0, 1.0);
+
+    if (unif(eRng) >= run_rate)
+        return children;
+
+    std::vector<Item> best = children;
+    double best_fit = fitness(best, file);
+
+    std::vector<Item> ind = children;
+    int ind_size = ind.size();
+
+    for (int i = 0; i < max_iteration; i++) {
+
+        int operation = eRng() % 3;
+        int pos = eRng() % ind_size;
+
+        switch (operation) {
+            case 0:
+                ind[pos] = random_item(FLAGS);
+                break;
+
+            case 1:
+                if (ind_size > 1) {
+                    ind.erase(ind.begin() + pos);
+                    ind_size--;
+                }
+                break;
+
+            case 2:
+                if (pos == ind_size - 1)
+                    ind.push_back(random_item(FLAGS));
+                else
+                    ind.insert(ind.begin() + pos, random_item(FLAGS));
+
+                ind_size++;
+                break;
+        }
+
+        double f = fitness(ind, file);
+
+        if (f < best_fit) {
+            best = ind;
+            best_fit = f;
+        } else {
+            ind = best;
+            ind_size = ind.size();
+        }
+    }
+
+    return best;
+}
+
 std::tuple<std::vector<Item>, double> runEvolutionaryProgramming(const std::string& file, int max_generations_without_improvement) {
     srand(time(nullptr));
     
@@ -514,8 +632,11 @@ std::tuple<std::vector<Item>, double> runEvolutionaryProgramming(const std::stri
     int generation = 0;
     
     std::cout << "Gerando população inicial..." << std::endl;
-    std::vector<std::vector<Item>> population = initiation_population();
-    
+    std::vector<std::vector<Item>> population = initiation_population(7);
+    auto grasp_pop = grasp_initiation_population(file, 3);
+    population.insert(population.end(), grasp_pop.begin(), grasp_pop.end());
+
+    std::cout << "\n--------------------------------------------------" << std::endl;
     std::cout << "Avaliando população inicial..." << std::endl;
     auto fit_pop = fit_population(population, file);
     
@@ -538,6 +659,9 @@ std::tuple<std::vector<Item>, double> runEvolutionaryProgramming(const std::stri
             
             children = mutation(children, 0.1);
             
+            std::get<0>(children) = randomImprovement(std::get<0>(children), file);
+            std::get<1>(children) = randomImprovement(std::get<1>(children), file);
+
             double fit1 = fitness(std::get<0>(children), file);
             double fit2 = fitness(std::get<1>(children), file);
             
